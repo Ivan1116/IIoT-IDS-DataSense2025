@@ -1,0 +1,90 @@
+DataSense 2025 - XGBoost Experiment
+======================================================================
+
+Dataset Shapes
+Training: (159033, 71)
+Validation: (34079, 71)
+Testing: (34079, 71)
+
+XGBoost Parameters
+{
+    "objective": "multi:softprob",
+    "num_class": 8,
+    "learning_rate": 0.01,
+    "max_depth": 6,
+    "n_estimators": 100,
+    "subsample": 0.7,
+    "colsample_bytree": 0.7,
+    "reg_alpha": 1,
+    "reg_lambda": 1,
+    "tree_method": "hist",
+    "device": "cuda",
+    "eval_metric": "mlogloss",
+    "random_state": 42,
+    "n_jobs": 16,
+    "verbosity": 1
+}
+
+Validation Comparison
+                         Model  Features  Accuracy  Balanced_Accuracy  Macro_Precision  Macro_Recall  Macro_F1  Weighted_F1  False_Alarm_Rate  Detection_Rate  Training_Time_s
+       XGBoost (Full Features)        71  0.909123           0.774670         0.978019      0.774670   0.85626     0.905528               0.0        0.779409         2.471340
+Extra Trees + XGBoost (Top 25)        25  0.907245           0.764435         0.972033      0.764435   0.84692     0.903448               0.0        0.778745         1.648744
+
+Resource Comparison
+         Model Training_Device  Features  Training_Time_s  Model_Size_MB
+  XGBoost Full          cuda:0        71         2.471340       3.163434
+XGBoost Top 25          cuda:0        25         1.648744       3.256437
+
+======================================================================
+Full Features
+              precision    recall  f1-score   support
+
+      benign     0.8728    1.0000    0.9321     20520
+  bruteforce     1.0000    0.5357    0.6977       280
+        ddos     0.9982    0.8213    0.9011      2708
+         dos     0.9825    0.8740    0.9251      2763
+     malware     0.9964    0.7303    0.8429      1131
+        mitm     0.9862    0.7074    0.8239      1210
+       recon     0.9881    0.7238    0.8355      5047
+         web     1.0000    0.8048    0.8918       420
+
+    accuracy                         0.9091     34079
+   macro avg     0.9780    0.7747    0.8563     34079
+weighted avg     0.9195    0.9091    0.9055     34079
+
+Confusion Matrix:
+[[20520     0     0     0     0     0     0     0]
+ [  127   150     0     0     3     0     0     0]
+ [  423     0  2224    42     0    11     8     0]
+ [  339     0     4  2415     0     0     5     0]
+ [  284     0     0     0   826     0    21     0]
+ [  343     0     0     1     0   856    10     0]
+ [ 1393     0     0     0     0     1  3653     0]
+ [   82     0     0     0     0     0     0   338]]
+
+======================================================================
+Top 25 Features
+              precision    recall  f1-score   support
+
+      benign     0.8724    1.0000    0.9319     20520
+  bruteforce     0.9860    0.5036    0.6667       280
+        ddos     0.9887    0.8061    0.8881      2708
+         dos     0.9800    0.8690    0.9212      2763
+     malware     0.9926    0.7091    0.8272      1131
+        mitm     0.9708    0.7132    0.8223      1210
+       recon     0.9858    0.7287    0.8380      5047
+         web     1.0000    0.7857    0.8800       420
+
+    accuracy                         0.9072     34079
+   macro avg     0.9720    0.7644    0.8469     34079
+weighted avg     0.9172    0.9072    0.9034     34079
+
+Confusion Matrix:
+[[20520     0     0     0     0     0     0     0]
+ [  137   141     0     0     2     0     0     0]
+ [  445     1  2183    48     0    23     8     0]
+ [  335     1    21  2401     0     2     3     0]
+ [  322     0     1     0   802     0     6     0]
+ [  305     0     3     1     2   863    36     0]
+ [ 1366     0     0     0     2     1  3678     0]
+ [   90     0     0     0     0     0     0   330]]

@@ -1,0 +1,609 @@
+
+======================================================================
+Cell 1
+======================================================================
+Project: C:\IIoT_IDS_DataSense2025
+CPU Threads: 28
+RAM: 47.75 GB
+XGBoost: 3.2.0
+Environment Ready!
+
+
+======================================================================
+Cell 2
+======================================================================
+Attack File:
+C:\IIoT_IDS_DataSense2025\dataset\raw\IIoT_IDS_DataSense2025\cic-iiot-2025\cic-iiot-2025\attack_data\attack_samples_1sec.csv
+
+Benign File:
+C:\IIoT_IDS_DataSense2025\dataset\raw\IIoT_IDS_DataSense2025\cic-iiot-2025\cic-iiot-2025\benign_data\benign_samples_1sec.csv
+
+Dataset files found!
+
+
+======================================================================
+Cell 3
+======================================================================
+Attack Sample Shape: (1000, 94)
+Benign Sample Shape: (1000, 94)
+Same Columns: True
+
+                               Column Attack_Dtype Benign_Dtype
+0                         device_name          str          str
+1                          device_mac          str          str
+2                          label_full          str          str
+3                              label1          str          str
+4                              label2          str          str
+..                                ...          ...          ...
+89          network_ttl_std_deviation      float64      float64
+90            network_window-size_avg      float64      float64
+91            network_window-size_max      float64      float64
+92            network_window-size_min      float64      float64
+93  network_window-size_std_deviation      float64      float64
+
+[94 rows x 3 columns]
+
+======================================================================
+Cell 4
+======================================================================
+Attack Labels:
+
+                                           label_full  label1 label2  \
+0                 attack_ddos_syn-flood-port-80_edge1  attack   ddos   
+62           attack_ddos_push-ack-flood-port-80_edge1  attack   ddos   
+124  attack_ddos_rst-fin-flood-port-1883_light-sensor  attack   ddos   
+185          attack_ddos_rst-fin-flood-port-80_router  attack   ddos   
+247           attack_ddos_rst-fin-flood-port-80_edge1  attack   ddos   
+308          attack_ddos_rst-fin-flood-port-80_switch  attack   ddos   
+370              attack_ddos_udp-flood-port-80_switch  attack   ddos   
+431  attack_ddos_rst-fin-flood-port-80_wisenet-camera  attack   ddos   
+492              attack_ddos_udp-flood-port-80_router  attack   ddos   
+554           attack_ddos_udp-flood-port-80_yi-camera  attack   ddos   
+616                  attack_ddos_udp-flood-port-80_ap  attack   ddos   
+678               attack_ddos_udp-flood-port-80_edge1  attack   ddos   
+739  attack_ddos_rst-fin-flood-port-1883_water-sensor  attack   ddos   
+801       attack_ddos_udp-flood-port-1883_rfid-sensor  attack   ddos   
+863      attack_ddos_udp-flood-port-1883_light-sensor  attack   ddos   
+924    attack_ddos_rst-fin-flood-port-80_plug-all-rpb  attack   ddos   
+986        attack_ddos_udp-flood-port-1883_gas-sensor  attack   ddos   
+
+                      label3                        label4  
+0          syn-flood-port-80        ddos_syn-flood-port-80  
+62    push-ack-flood-port-80   ddos_push-ack-flood-port-80  
+124  rst-fin-flood-port-1883  ddos_rst-fin-flood-port-1883  
+185    rst-fin-flood-port-80    ddos_rst-fin-flood-port-80  
+247    rst-fin-flood-port-80    ddos_rst-fin-flood-port-80  
+308    rst-fin-flood-port-80    ddos_rst-fin-flood-port-80  
+370        udp-flood-port-80        ddos_udp-flood-port-80  
+431    rst-fin-flood-port-80    ddos_rst-fin-flood-port-80  
+492        udp-flood-port-80        ddos_udp-flood-port-80  
+554        udp-flood-port-80        ddos_udp-flood-port-80  
+616        udp-flood-port-80        ddos_udp-flood-port-80  
+678        udp-flood-port-80        ddos_udp-flood-port-80  
+739  rst-fin-flood-port-1883  ddos_rst-fin-flood-port-1883  
+801      udp-flood-port-1883      ddos_udp-flood-port-1883  
+863      udp-flood-port-1883      ddos_udp-flood-port-1883  
+924    rst-fin-flood-port-80    ddos_rst-fin-flood-port-80  
+986      udp-flood-port-1883      ddos_udp-flood-port-1883  
+Benign Labels:
+
+              label_full  label1  label2  label3  label4
+0  benign_whole-network3  benign  benign  benign  benign
+
+======================================================================
+Cell 5
+======================================================================
+============================================================
+Dataset: Attack
+Total Rows: 90,391
+
+Column: label_full
+Unique Labels: 936
+
+                                                 Label  Count
+0                   attack_recon_os-scan_whole-network   2260
+1    attack_recon_host-disc-tcp-ack-ping_whole-network   2239
+2                 attack_recon_vuln-scan_whole-network   2236
+3    attack_recon_host-disc-tcp-syn-ping_whole-network   2224
+4                 attack_recon_port-scan_whole-network   2215
+..                                                 ...    ...
+931       attack_dos_tcp-flood-port-554_blurams-camera     31
+932          attack_dos_syn-flood-port-80_geeni-camera     31
+933           attack_dos_tcp-flood-port-22_mqtt-broker     31
+934             attack_dos_syn-flood-port-80_yi-camera     31
+935          attack_dos_tcp-flood-port-80_geeni-camera     31
+
+[936 rows x 2 columns]
+
+Column: label1
+Unique Labels: 1
+
+    Label  Count
+0  attack  90391
+
+Column: label2
+Unique Labels: 7
+
+        Label  Count
+0       recon  33648
+1         dos  18420
+2        ddos  18056
+3        mitm   8062
+4     malware   7541
+5         web   2796
+6  bruteforce   1868
+
+Column: label3
+Unique Labels: 60
+
+                           Label  Count
+0                   arp-spoofing   4196
+1                mirai-udp-flood   4010
+2                        os-scan   3968
+3         host-disc-tcp-ack-ping   3947
+4                      vuln-scan   3944
+5         host-disc-tcp-syn-ping   3932
+6                      port-scan   3924
+7      host-disc-tcp-syn-stealth   3918
+8             host-disc-arp-ping   3911
+9             host-disc-udp-ping   3894
+10               mirai-syn-flood   3531
+11                    icmp-flood   3314
+12               icmp-frag-flood   3189
+13                udp-frag-flood   3189
+14                   ip-spoofing   3040
+15       rst-fin-flood-port-1883   2214
+16                    ping-sweep   2210
+17  synonymousip-flood-port-1883   1846
+18      ack-frag-flood-port-1883   1846
+19      push-ack-flood-port-1883   1844
+20           tcp-flood-port-1883   1843
+21           syn-flood-port-1883   1842
+22                     udp-flood   1722
+23    synonymousip-flood-port-80   1413
+24             tcp-flood-port-80   1354
+25        ack-frag-flood-port-80   1351
+26             syn-flood-port-80   1349
+27        push-ack-flood-port-80   1347
+28             command-injection    996
+29           sql-injection-blind    990
+30         rst-fin-flood-port-80    983
+31            http-flood-port-80    978
+32          http-flood-port-1883    977
+33                dictionary-ssh    965
+34           udp-flood-port-1883    922
+35             dictionary-telnet    903
+36                 impersonation    826
+37             udp-flood-port-80    676
+38                 sql-injection    384
+39             slowloris-port-80    366
+40          http-flood-port-6668    244
+41                           xss    217
+42               backdoor-upload    209
+43            tcp-flood-port-554    187
+44            syn-flood-port-554    156
+45            syn-flood-port-443    125
+46            tcp-flood-port-443    125
+47            mqtt-publish-flood    122
+48                 connect-flood    122
+49           slowloris-port-1883    122
+50           slowloris-port-8000    122
+51            slowloris-port-554    122
+52             syn-flood-port-22     64
+53             syn-flood-port-23     62
+54             tcp-flood-port-23     62
+55             tcp-flood-port-22     62
+56          http-flood-port-9595     61
+57           http-flood-port-554     61
+58           http-flood-port-443     61
+59            syn-flood-port-557     31
+
+Column: label4
+Unique Labels: 83
+
+                           Label  Count
+0              mitm_arp-spoofing   4196
+1        malware_mirai-udp-flood   4010
+2                  recon_os-scan   3968
+3   recon_host-disc-tcp-ack-ping   3947
+4                recon_vuln-scan   3944
+..                           ...    ...
+78       dos_http-flood-port-554     61
+79       dos_slowloris-port-8000     61
+80        dos_slowloris-port-554     61
+81       dos_http-flood-port-443     61
+82        dos_syn-flood-port-557     31
+
+[83 rows x 2 columns]
+============================================================
+Dataset: Benign
+Total Rows: 136,800
+
+Column: label_full
+Unique Labels: 1
+
+                   Label   Count
+0  benign_whole-network3  136800
+
+Column: label1
+Unique Labels: 1
+
+    Label   Count
+0  benign  136800
+
+Column: label2
+Unique Labels: 1
+
+    Label   Count
+0  benign  136800
+
+Column: label3
+Unique Labels: 1
+
+    Label   Count
+0  benign  136800
+
+Column: label4
+Unique Labels: 1
+
+    Label   Count
+0  benign  136800
+
+======================================================================
+Cell 6
+======================================================================
+Total Samples: 227,191
+
+Class Distribution:
+Attack     90391
+Benign    136800
+dtype: int64
+
+Class Percentage:
+Attack    39.79
+Benign    60.21
+dtype: float64
+
+<Figure size 800x500 with 1 Axes>
+
+======================================================================
+Cell 7
+======================================================================
+Total Samples: 227,191
+
+Binary Classification:
+Attack     90391
+Benign    136800
+dtype: int64
+
+Multi-Class Classification:
+
+             Count
+Label             
+benign      136800
+recon        33648
+dos          18420
+ddos         18056
+mitm          8062
+malware       7541
+web           2796
+bruteforce    1868
+Total Classes: 8
+
+
+======================================================================
+Cell 8
+======================================================================
+<Figure size 1000x600 with 1 Axes>
+
+======================================================================
+Cell 9
+======================================================================
+Original Columns: 94
+Excluded Columns: 23
+Candidate Features: 71
+
+Candidate Feature List:
+ 1. log_data-ranges_avg
+ 2. log_data-ranges_max
+ 3. log_data-ranges_min
+ 4. log_data-ranges_std_deviation
+ 5. log_data-types_count
+ 6. log_interval-messages
+ 7. log_messages_count
+ 8. network_fragmentation-score
+ 9. network_fragmented-packets
+10. network_header-length_avg
+11. network_header-length_max
+12. network_header-length_min
+13. network_header-length_std_deviation
+14. network_interval-packets
+15. network_ip-flags_avg
+16. network_ip-flags_max
+17. network_ip-flags_min
+18. network_ip-flags_std_deviation
+19. network_ip-length_avg
+20. network_ip-length_max
+21. network_ip-length_min
+22. network_ip-length_std_deviation
+23. network_ips_all_count
+24. network_ips_dst_count
+25. network_ips_src_count
+26. network_macs_all_count
+27. network_macs_dst_count
+28. network_macs_src_count
+29. network_mss_avg
+30. network_mss_max
+31. network_mss_min
+32. network_mss_std_deviation
+33. network_packet-size_avg
+34. network_packet-size_max
+35. network_packet-size_min
+36. network_packet-size_std_deviation
+37. network_packets_all_count
+38. network_packets_dst_count
+39. network_packets_src_count
+40. network_payload-length_avg
+41. network_payload-length_max
+42. network_payload-length_min
+43. network_payload-length_std_deviation
+44. network_ports_all_count
+45. network_ports_dst_count
+46. network_ports_src_count
+47. network_protocols_all_count
+48. network_protocols_dst_count
+49. network_protocols_src_count
+50. network_tcp-flags-ack_count
+51. network_tcp-flags-fin_count
+52. network_tcp-flags-psh_count
+53. network_tcp-flags-rst_count
+54. network_tcp-flags-syn_count
+55. network_tcp-flags-urg_count
+56. network_tcp-flags_avg
+57. network_tcp-flags_max
+58. network_tcp-flags_min
+59. network_tcp-flags_std_deviation
+60. network_time-delta_avg
+61. network_time-delta_max
+62. network_time-delta_min
+63. network_time-delta_std_deviation
+64. network_ttl_avg
+65. network_ttl_max
+66. network_ttl_min
+67. network_ttl_std_deviation
+68. network_window-size_avg
+69. network_window-size_max
+70. network_window-size_min
+71. network_window-size_std_deviation
+
+
+======================================================================
+Cell 10
+======================================================================
+Loading Attack Data...
+Attack Shape: (90391, 81)
+
+Loading Benign Data...
+Benign Shape: (136800, 81)
+
+Loading Time: 1.03 seconds
+
+Current RAM Usage: 49.0 %
+
+
+======================================================================
+Cell 11
+======================================================================
+Combined Shape: (227191, 83)
+
+Binary Labels:
+target_binary
+0    136800
+1     90391
+Name: count, dtype: int64
+
+Multi-Class Labels:
+label2
+benign        136800
+recon          33648
+dos            18420
+ddos           18056
+mitm            8062
+malware         7541
+web             2796
+bruteforce      1868
+Name: count, dtype: int64[pyarrow]
+
+Source and Label Validation:
+
+label1                   attack  benign
+source_file                            
+attack_samples_1sec.csv   90391       0
+benign_samples_1sec.csv       0  136800
+
+======================================================================
+Cell 12
+======================================================================
+                                Feature  Missing  Invalid  Infinite  Unique
+0                   log_data-ranges_avg        0        0         0    1441
+1                   log_data-ranges_max        0        0         0     620
+2                   log_data-ranges_min        0        0         0     571
+3         log_data-ranges_std_deviation        0        0         0    1215
+4                  log_data-types_count        0        0         0       3
+5                 log_interval-messages        0        0         0     919
+6                    log_messages_count        0        0         0      67
+7           network_fragmentation-score        0        0         0     173
+8            network_fragmented-packets        0        0         0     673
+9             network_header-length_avg        0        0         0      68
+10            network_header-length_max        0        0         0       3
+11            network_header-length_min        0        0         0       3
+12  network_header-length_std_deviation        0        0         0      65
+13             network_interval-packets        0        0         0   47110
+14                 network_ip-flags_avg        0        0         0   24498
+15                 network_ip-flags_max        0        0         0       3
+16                 network_ip-flags_min        0        0         0       2
+17       network_ip-flags_std_deviation        0        0         0   24576
+18                network_ip-length_avg        0        0         0   42750
+19                network_ip-length_max        0        0         0    1719
+20                network_ip-length_min        0        0         0      93
+21      network_ip-length_std_deviation        0        0         0   48152
+22                network_ips_all_count        0        0         0     237
+23                network_ips_dst_count        0        0         0     235
+24                network_ips_src_count        0        0         0      43
+25               network_macs_all_count        0        0         0      43
+26               network_macs_dst_count        0        0         0      41
+27               network_macs_src_count        0        0         0      41
+28                      network_mss_avg        0        0         0     464
+29                      network_mss_max        0        0         0      11
+Total Candidate Features: 71
+Total Missing Values: 0
+Total Invalid Values: 0
+Total Infinite Values: 0
+
+Constant Feature Candidates:
+
+Empty DataFrame
+Columns: [Feature, Missing, Invalid, Infinite, Unique]
+Index: []
+
+======================================================================
+Cell 13
+======================================================================
+Device Count:
+38
+
+Device Distribution:
+
+                            Count
+device_name                      
+mqtt-broker                 12600
+edge1                       12470
+router                       7653
+ap                           6876
+wisenet-camera               6727
+steam-sensor                 6534
+yi-camera                    6448
+motion-sensor                6437
+weather-sensor               6435
+accelerometer-sensor         6168
+soil-sensor                  6167
+water-sensor                 6165
+light-sensor                 6162
+ultrasonic-sensor            6162
+sound-sensor                 6162
+gas-sensor                   6161
+proximity-collision-sensor   6145
+flame-sensor                 6140
+vibration-sensor             6139
+rfid-sensor                  6134
+geeni-camera                 6079
+myq-camera                   6076
+switch                       6040
+blurams-camera               6031
+dekco-camera                 6013
+plug-all-cameras             4804
+plug-all-rpb                 4625
+plug-proximity               4532
+plug-cameras-yi              4436
+plug-cameras-geeni           4377
+plug-vibration               4369
+plug-rfid                    4353
+plug-cameras-dekco-blurams   4317
+plug-flame                   4293
+plug-edge1                   4247
+plug-mqtt                    4240
+plug-all-sensors             4237
+plug-motion                  4237
+
+Timestamp Examples:
+
+  device_name                                          timestamp  \
+0       edge1  2025-01-23T15:31:10.709000Z_2025-01-23T15:31:1...   
+1       edge1  2025-01-23T15:31:11.709000Z_2025-01-23T15:31:1...   
+2       edge1  2025-01-23T15:31:12.709000Z_2025-01-23T15:31:1...   
+3       edge1  2025-01-23T15:31:13.709000Z_2025-01-23T15:31:1...   
+4       edge1  2025-01-23T15:31:14.709000Z_2025-01-23T15:31:1...   
+5       edge1  2025-01-23T15:31:15.709000Z_2025-01-23T15:31:1...   
+6       edge1  2025-01-23T15:31:16.709000Z_2025-01-23T15:31:1...   
+7       edge1  2025-01-23T15:31:17.709000Z_2025-01-23T15:31:1...   
+8       edge1  2025-01-23T15:31:18.709000Z_2025-01-23T15:31:1...   
+9       edge1  2025-01-23T15:31:19.709000Z_2025-01-23T15:31:2...   
+
+               timestamp_start                timestamp_end  \
+0  2025-01-23T15:31:10.709000Z  2025-01-23T15:31:11.709000Z   
+1  2025-01-23T15:31:11.709000Z  2025-01-23T15:31:12.709000Z   
+2  2025-01-23T15:31:12.709000Z  2025-01-23T15:31:13.709000Z   
+3  2025-01-23T15:31:13.709000Z  2025-01-23T15:31:14.709000Z   
+4  2025-01-23T15:31:14.709000Z  2025-01-23T15:31:15.709000Z   
+5  2025-01-23T15:31:15.709000Z  2025-01-23T15:31:16.709000Z   
+6  2025-01-23T15:31:16.709000Z  2025-01-23T15:31:17.709000Z   
+7  2025-01-23T15:31:17.709000Z  2025-01-23T15:31:18.709000Z   
+8  2025-01-23T15:31:18.709000Z  2025-01-23T15:31:19.709000Z   
+9  2025-01-23T15:31:19.709000Z  2025-01-23T15:31:20.709000Z   
+
+                            label_full label2  
+0  attack_ddos_syn-flood-port-80_edge1   ddos  
+1  attack_ddos_syn-flood-port-80_edge1   ddos  
+2  attack_ddos_syn-flood-port-80_edge1   ddos  
+3  attack_ddos_syn-flood-port-80_edge1   ddos  
+4  attack_ddos_syn-flood-port-80_edge1   ddos  
+5  attack_ddos_syn-flood-port-80_edge1   ddos  
+6  attack_ddos_syn-flood-port-80_edge1   ddos  
+7  attack_ddos_syn-flood-port-80_edge1   ddos  
+8  attack_ddos_syn-flood-port-80_edge1   ddos  
+9  attack_ddos_syn-flood-port-80_edge1   ddos  
+
+Full Label Count: 937
+
+Exact Duplicate Records:
+0
+
+DataFrame Memory Usage: 129.71 MB
+
+
+======================================================================
+Cell 14
+======================================================================
+Dataset Saved: C:\IIoT_IDS_DataSense2025\dataset\processed\datasense_1sec_cleaned.parquet
+File Size: 14.68 MB
+Total Rows: 227,191
+Total Columns: 83
+Candidate Features: 71
+Save Completed!
+
+
+======================================================================
+Cell 15
+======================================================================
+
+======================================================================
+Cell 16
+======================================================================
+
+======================================================================
+Cell 17
+======================================================================
+
+======================================================================
+Cell 18
+======================================================================
+
+======================================================================
+Cell 19
+======================================================================
+
+======================================================================
+Cell 20
+======================================================================
+
+======================================================================
+Cell 21
+======================================================================
+
+======================================================================
+Cell 22
+======================================================================
+
+======================================================================
+Cell 23
+======================================================================

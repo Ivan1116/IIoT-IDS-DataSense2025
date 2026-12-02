@@ -1,0 +1,33 @@
+DataSense 2025 — offline validation replay demo
+No live packet capture; no test evaluation; no training.
+
+       Model  Expected   Actual  Abs_difference
+Binary_Top15  0.939721 0.939721    3.080195e-07
+ Multi_Top15  0.906685 0.906685    1.070465e-07
+
+Curated smoke test (not formal evaluation):
+ Sequence  Source_row                 Capture_time_UTC            Device  Binary_alert  Attack_score Multi_prediction  Multi_confidence  Disagreement      Truth  Binary_correct  Multi_correct  Two_model_latency_ms
+        1       61411 2025-01-15T13:09:35.245000+00:00 d4:a6:51:1d:c0:ed          True      0.999990            recon          0.999981         False      recon            True           True                4.8912
+        2       61073 2025-01-15T13:09:47.089000+00:00 20:50:e7:f0:0a:04          True      0.999993            recon          0.999923         False      recon            True           True                3.7452
+        3       41403 2025-01-15T14:41:03.958000+00:00 44:29:1e:5c:de:12         False      0.123081           benign          0.874591         False      recon           False          False                3.5128
+        4       22372 2025-01-16T19:48:16.394000+00:00 30:de:4b:e2:13:4e          True      0.999997              dos          0.999898         False        dos            True           True                3.5089
+        5       25251 2025-01-20T16:19:41.678000+00:00 f0:08:d1:ce:cf:0c          True      0.999998              dos          0.995861         False        dos            True           True                3.8622
+        6       30123 2025-01-20T20:46:21.755000+00:00 8c:aa:b5:8a:a9:b4          True      0.999992              dos          0.997551         False        dos            True           True                4.4787
+        7        8475 2025-01-23T20:22:37.143000+00:00 08:b6:1f:82:ee:cc          True      0.999998             ddos          0.999967         False       ddos            True           True                3.9934
+        8        2445 2025-01-23T23:02:17.554000+00:00 44:29:1e:5c:de:12          True      0.999997             ddos          0.999825         False       ddos            True           True                3.6603
+        9        7296 2025-01-24T19:50:14.877000+00:00 08:b6:1f:82:1c:3c          True      0.999998             ddos          0.999946         False       ddos            True           True                3.9685
+       10       86508 2025-01-27T16:24:16.161000+00:00 dc:a6:32:dc:28:46          True      0.999979             mitm          0.979036         False       mitm            True           True                4.3710
+       11       36616 2025-01-28T20:21:52.676000+00:00 dc:a6:32:dc:27:d4          True      0.999335              web          0.999798         False        web            True           True                3.5776
+       12       37037 2025-01-28T20:28:53.676000+00:00 dc:a6:32:dc:27:d4          True      0.999916              web          0.999879         False        web            True           True                2.8766
+       13       70064 2025-02-04T21:31:40.865000+00:00 dc:a6:32:dc:27:d4          True      0.999021              web          0.999688         False        web            True           True                4.7746
+       14       71719 2025-02-13T20:14:15.849000+00:00 dc:a6:32:dc:27:d4          True      0.999947       bruteforce          0.992868         False bruteforce            True           True                3.8404
+       15       13858 2025-02-13T21:13:39.716000+00:00 dc:a6:32:dc:28:46          True      0.999998             mitm          0.999783         False       mitm            True           True                3.5365
+       16       17691 2025-02-13T23:14:23.260000+00:00 28:87:ba:bd:c6:6c          True      0.999998             mitm          0.995471         False       mitm            True           True                4.5999
+       17       75428 2025-02-14T03:29:44.141000+00:00 dc:a6:32:dc:28:46          True      0.999975       bruteforce          0.999116         False bruteforce            True           True                4.0039
+       18       82786 2025-02-14T12:48:10.792000+00:00 e0:46:ee:21:56:18          True      0.998904       bruteforce          0.998680         False bruteforce            True           True                3.8610
+       19       42325 2025-06-12T17:27:29.622000+00:00 dc:a6:32:dc:28:46          True      0.999979          malware          0.998563         False    malware            True           True                3.9255
+       20       52154 2025-06-12T18:00:36.820000+00:00 7c:94:9f:84:71:7e          True      0.999159          malware          0.965998         False    malware            True           True                3.2189
+       21       50439 2025-06-12T18:28:17.347000+00:00 dc:a6:32:dc:27:d4          True      0.999996          malware          0.999933         False    malware            True           True                3.0928
+       22      159013 2025-09-09T14:13:22.400000+00:00 7c:94:9f:84:71:7e         False      0.123081           benign          0.874591         False     benign            True           True                3.1980
+       23      138518 2025-09-09T14:31:47.400000+00:00 8c:aa:b5:8a:a9:b4         False      0.000005           benign          0.999990         False     benign            True           True                3.4882
+       24      140116 2025-09-09T14:58:25.400000+00:00 8c:aa:b5:8a:a9:b4         False      0.000005           benign          0.999991         False     benign            True           True                3.2368

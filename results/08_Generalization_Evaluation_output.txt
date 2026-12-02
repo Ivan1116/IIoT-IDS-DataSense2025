@@ -1,0 +1,385 @@
+DataSense 2025 - Generalization Evaluation (development only)
+Development rows: 193112; Original test reserved: 34079
+Time groups: global 5-min blocks; training windows within 1s of validation windows purged. Hash and time grouping tested separately.
+Split selection uses class proportions only; fixed transferred parameters. No original test rows fitted or evaluated. Not unseen-session proof.
+
+Split audit
+     Split  Train  Validation  Purged  Validation_Hash_Overlap  Validation_Time_Block_Overlap  Train_Time_Groups  Val_Time_Groups
+    Random 159033       34079       0                 0.351155                            1.0                585              579
+Hash_Group 170800       22312       0                 0.000000                            1.0                585              579
+Time_Group 159389       33359     364                 0.347642                            0.0                481              104
+
+Class counts
+     Split      Class  Train  Validation
+    Random     benign  95760       20520
+    Random bruteforce   1308         280
+    Random       ddos  12639        2708
+    Random        dos  12894        2763
+    Random    malware   5279        1131
+    Random       mitm   5643        1210
+    Random      recon  23553        5047
+    Random        web   1957         420
+Hash_Group     benign 106207       10073
+Hash_Group bruteforce   1359         229
+Hash_Group       ddos  12839        2508
+Hash_Group        dos  13005        2652
+Hash_Group    malware   5288        1122
+Hash_Group       mitm   5657        1196
+Hash_Group      recon  24439        4161
+Hash_Group        web   2006         371
+Time_Group     benign  96649       19377
+Time_Group bruteforce   1280         306
+Time_Group       ddos  12342        2982
+Time_Group        dos  12822        2804
+Time_Group    malware   5154        1245
+Time_Group       mitm   5267        1559
+Time_Group      recon  23965        4624
+Time_Group        web   1910         462
+
+Results
+     Split   Task Variant  Features  Accuracy  Macro_F1  Macro_Recall      FAR  Detection_Rate  Miss_Rate  Training_Time_s  ROC_AUC
+    Random  Multi   Top15        15  0.934652  0.906685      0.862026 0.001901        0.860757   0.139243         7.985395      NaN
+    Random  Multi    Full        71  0.939141  0.915536      0.871675 0.002047        0.863854   0.136146        11.033775      NaN
+    Random Binary   Top15        15  0.943690  0.939721      0.930086 0.003314        0.863486   0.136514         1.481582 0.960040
+    Random Binary    Full        71  0.944159  0.940234      0.930638 0.003168        0.864444   0.135556         1.600911 0.960895
+Hash_Group  Multi   Top15        15  0.964279  0.956865      0.946254 0.002978        0.963396   0.036604         8.594025      NaN
+Hash_Group  Multi    Full        71  0.972840  0.970201      0.963284 0.003475        0.968298   0.031702        11.777693      NaN
+Hash_Group Binary   Top15        15  0.980952  0.980819      0.982137 0.005659        0.969932   0.030068         1.257536 0.996266
+Hash_Group Binary    Full        71  0.981221  0.981094      0.982522 0.004070        0.969115   0.030885         1.544018 0.996801
+Time_Group  Multi   Top15        15  0.908271  0.822346      0.773705 0.002013        0.838864   0.161136         9.444783      NaN
+Time_Group  Multi    Full        71  0.916454  0.845112      0.795405 0.002477        0.840724   0.159276        12.055465      NaN
+Time_Group Binary   Top15        15  0.931233  0.927494      0.918533 0.002942        0.840009   0.159991         1.278534 0.952528
+Time_Group Binary    Full        71  0.931683  0.928000      0.919150 0.003354        0.841654   0.158346         1.480444 0.953804
+
+Top 15 feature rankings
+     Split   Task  Rank                           Feature  Importance
+    Random  Multi     1                   network_mss_avg    0.059263
+    Random  Multi     2                   network_mss_max    0.058323
+    Random  Multi     3           network_packet-size_min    0.046087
+    Random  Multi     4         network_packets_dst_count    0.045239
+    Random  Multi     5                   network_mss_min    0.044032
+    Random  Multi     6         network_packets_all_count    0.043961
+    Random  Multi     7                   network_ttl_avg    0.031254
+    Random  Multi     8 network_window-size_std_deviation    0.029768
+    Random  Multi     9            network_time-delta_avg    0.024644
+    Random  Multi    10           network_window-size_min    0.024131
+    Random  Multi    11              network_ip-flags_avg    0.023696
+    Random  Multi    12            network_time-delta_min    0.020246
+    Random  Multi    13                   network_ttl_min    0.019809
+    Random  Multi    14           network_ports_all_count    0.019398
+    Random  Multi    15           network_window-size_avg    0.019121
+    Random Binary     1           network_packet-size_min    0.087728
+    Random Binary     2                   network_mss_avg    0.075143
+    Random Binary     3                   network_mss_min    0.067348
+    Random Binary     4                   network_mss_max    0.058808
+    Random Binary     5                   network_ttl_avg    0.044346
+    Random Binary     6         network_header-length_avg    0.037221
+    Random Binary     7         network_header-length_min    0.033920
+    Random Binary     8             network_tcp-flags_min    0.029127
+    Random Binary     9         network_packets_dst_count    0.028603
+    Random Binary    10         network_packets_all_count    0.028374
+    Random Binary    11         network_header-length_max    0.026916
+    Random Binary    12                   network_ttl_min    0.023673
+    Random Binary    13            network_time-delta_min    0.023529
+    Random Binary    14              log_data-types_count    0.022557
+    Random Binary    15            network_time-delta_avg    0.020701
+Hash_Group  Multi     1                   network_mss_avg    0.064556
+Hash_Group  Multi     2                   network_mss_max    0.057740
+Hash_Group  Multi     3           network_packet-size_min    0.046681
+Hash_Group  Multi     4         network_packets_dst_count    0.045062
+Hash_Group  Multi     5                   network_mss_min    0.042269
+Hash_Group  Multi     6         network_packets_all_count    0.040524
+Hash_Group  Multi     7 network_window-size_std_deviation    0.027991
+Hash_Group  Multi     8                   network_ttl_avg    0.027263
+Hash_Group  Multi     9           network_ports_all_count    0.024033
+Hash_Group  Multi    10            network_time-delta_avg    0.023773
+Hash_Group  Multi    11           network_window-size_min    0.023703
+Hash_Group  Multi    12              network_ip-flags_avg    0.023405
+Hash_Group  Multi    13            network_time-delta_min    0.021268
+Hash_Group  Multi    14           network_ports_src_count    0.018764
+Hash_Group  Multi    15         network_header-length_avg    0.018497
+Hash_Group Binary     1           network_packet-size_min    0.085555
+Hash_Group Binary     2                   network_mss_avg    0.073788
+Hash_Group Binary     3                   network_mss_max    0.069418
+Hash_Group Binary     4                   network_mss_min    0.059485
+Hash_Group Binary     5                   network_ttl_avg    0.047236
+Hash_Group Binary     6         network_header-length_avg    0.037393
+Hash_Group Binary     7         network_header-length_min    0.035446
+Hash_Group Binary     8         network_packets_dst_count    0.030427
+Hash_Group Binary     9         network_packets_all_count    0.030214
+Hash_Group Binary    10             network_tcp-flags_min    0.030184
+Hash_Group Binary    11         network_header-length_max    0.029009
+Hash_Group Binary    12            network_time-delta_min    0.023488
+Hash_Group Binary    13              log_data-types_count    0.022938
+Hash_Group Binary    14                   network_ttl_min    0.021781
+Hash_Group Binary    15            network_time-delta_avg    0.021615
+Time_Group  Multi     1                   network_mss_avg    0.058850
+Time_Group  Multi     2                   network_mss_max    0.057719
+Time_Group  Multi     3                   network_mss_min    0.053589
+Time_Group  Multi     4         network_packets_dst_count    0.046703
+Time_Group  Multi     5           network_packet-size_min    0.045100
+Time_Group  Multi     6         network_packets_all_count    0.039078
+Time_Group  Multi     7                   network_ttl_avg    0.029591
+Time_Group  Multi     8 network_window-size_std_deviation    0.029174
+Time_Group  Multi     9              network_ip-flags_avg    0.026911
+Time_Group  Multi    10            network_time-delta_avg    0.024621
+Time_Group  Multi    11           network_window-size_min    0.023281
+Time_Group  Multi    12            network_time-delta_min    0.019703
+Time_Group  Multi    13           network_ports_src_count    0.019433
+Time_Group  Multi    14           network_window-size_max    0.018952
+Time_Group  Multi    15                   network_ttl_min    0.018814
+Time_Group Binary     1                   network_mss_avg    0.082636
+Time_Group Binary     2           network_packet-size_min    0.080195
+Time_Group Binary     3                   network_mss_max    0.075667
+Time_Group Binary     4                   network_mss_min    0.054741
+Time_Group Binary     5                   network_ttl_avg    0.046314
+Time_Group Binary     6         network_header-length_avg    0.036942
+Time_Group Binary     7         network_header-length_min    0.034953
+Time_Group Binary     8         network_packets_dst_count    0.033254
+Time_Group Binary     9             network_tcp-flags_min    0.032488
+Time_Group Binary    10         network_packets_all_count    0.032089
+Time_Group Binary    11         network_header-length_max    0.029267
+Time_Group Binary    12              log_data-types_count    0.023605
+Time_Group Binary    13            network_time-delta_min    0.023043
+Time_Group Binary    14 network_window-size_std_deviation    0.020660
+Time_Group Binary    15           network_window-size_min    0.020564
+
+Random_Multi_Top15
+              precision    recall  f1-score   support
+
+      benign     0.9156    0.9981    0.9551     20520
+  bruteforce     0.9444    0.7286    0.8226       280
+        ddos     0.9671    0.8693    0.9156      2708
+         dos     0.9809    0.9099    0.9440      2763
+     malware     0.9612    0.8992    0.9292      1131
+        mitm     0.9503    0.8694    0.9081      1210
+       recon     0.9746    0.7670    0.8584      5047
+         web     0.9972    0.8548    0.9205       420
+
+    accuracy                         0.9347     34079
+   macro avg     0.9614    0.8620    0.9067     34079
+weighted avg     0.9377    0.9347    0.9327     34079
+
+Confusion matrix:
+[[20481     0     1     1     3     4    29     1]
+ [   60   204     1     0     9     2     4     0]
+ [  263     1  2354    40     7    25    18     0]
+ [  162     3    53  2514     8     6    17     0]
+ [   86     4     4     1  1017     3    16     0]
+ [  129     0     6     2     5  1052    16     0]
+ [ 1129     4    15     5     8    15  3871     0]
+ [   59     0     0     0     1     0     1   359]]
+
+Random_Multi_Full
+              precision    recall  f1-score   support
+
+      benign     0.9173    0.9980    0.9559     20520
+  bruteforce     0.9535    0.7321    0.8283       280
+        ddos     0.9892    0.8826    0.9329      2708
+         dos     0.9869    0.9244    0.9546      2763
+     malware     0.9725    0.9072    0.9387      1131
+        mitm     0.9645    0.8983    0.9303      1210
+       recon     0.9785    0.7737    0.8641      5047
+         web     0.9917    0.8571    0.9195       420
+
+    accuracy                         0.9391     34079
+   macro avg     0.9693    0.8717    0.9155     34079
+weighted avg     0.9424    0.9391    0.9374     34079
+
+Confusion matrix:
+[[20478     1     1     1     1     6    31     1]
+ [   60   205     0     0     9     3     3     0]
+ [  260     1  2390    21     6    17    12     1]
+ [  162     1    16  2554     2     6    21     1]
+ [   86     3     1     2  1026     4     9     0]
+ [  104     0     3     4     3  1087     9     0]
+ [ 1115     4     5     6     8     4  3905     0]
+ [   59     0     0     0     0     0     1   360]]
+
+Random_Binary_Top15
+              precision    recall  f1-score   support
+
+      benign     0.9170    0.9967    0.9552     20520
+      attack     0.9942    0.8635    0.9243     13559
+
+    accuracy                         0.9437     34079
+   macro avg     0.9556    0.9301    0.9397     34079
+weighted avg     0.9477    0.9437    0.9429     34079
+
+Confusion matrix:
+[[20452    68]
+ [ 1851 11708]]
+
+Random_Binary_Full
+              precision    recall  f1-score   support
+
+      benign     0.9176    0.9968    0.9556     20520
+      attack     0.9945    0.8644    0.9249     13559
+
+    accuracy                         0.9442     34079
+   macro avg     0.9560    0.9306    0.9402     34079
+weighted avg     0.9482    0.9442    0.9434     34079
+
+Confusion matrix:
+[[20455    65]
+ [ 1838 11721]]
+
+Hash_Group_Multi_Top15
+              precision    recall  f1-score   support
+
+      benign     0.9573    0.9970    0.9768     10073
+  bruteforce     0.9595    0.9301    0.9446       229
+        ddos     0.9742    0.9350    0.9542      2508
+         dos     0.9707    0.9630    0.9669      2652
+     malware     0.9620    0.9465    0.9542      1122
+        mitm     0.9460    0.8930    0.9187      1196
+       recon     0.9753    0.9296    0.9519      4161
+         web     1.0000    0.9757    0.9877       371
+
+    accuracy                         0.9643     22312
+   macro avg     0.9681    0.9463    0.9569     22312
+weighted avg     0.9645    0.9643    0.9640     22312
+
+Confusion matrix:
+[[10043     0     0     0     1     1    28     0]
+ [    5   213     0     3     4     2     2     0]
+ [   58     1  2345    56     9    25    14     0]
+ [   31     1    38  2554     2    11    15     0]
+ [   23     6     3     2  1062    12    14     0]
+ [   71     0    12     6    14  1068    25     0]
+ [  254     1     9    10     9    10  3868     0]
+ [    6     0     0     0     3     0     0   362]]
+
+Hash_Group_Multi_Full
+              precision    recall  f1-score   support
+
+      benign     0.9628    0.9965    0.9794     10073
+  bruteforce     0.9604    0.9520    0.9561       229
+        ddos     0.9888    0.9506    0.9693      2508
+         dos     0.9852    0.9766    0.9809      2652
+     malware     0.9818    0.9617    0.9716      1122
+        mitm     0.9599    0.9415    0.9506      1196
+       recon     0.9809    0.9382    0.9591      4161
+         web     1.0000    0.9892    0.9946       371
+
+    accuracy                         0.9728     22312
+   macro avg     0.9775    0.9633    0.9702     22312
+weighted avg     0.9731    0.9728    0.9727     22312
+
+Confusion matrix:
+[[10038     0     0     0     1     2    32     0]
+ [    4   218     0     1     4     1     1     0]
+ [   57     1  2384    27     3    26    10     0]
+ [   30     0    13  2590     2     7    10     0]
+ [   22     5     1     1  1079     6     8     0]
+ [   39     0     8     3     5  1126    15     0]
+ [  234     2     5     7     4     5  3904     0]
+ [    2     1     0     0     1     0     0   367]]
+
+Hash_Group_Binary_Top15
+              precision    recall  f1-score   support
+
+      benign     0.9646    0.9943    0.9792     10073
+      attack     0.9952    0.9699    0.9824     12239
+
+    accuracy                         0.9810     22312
+   macro avg     0.9799    0.9821    0.9808     22312
+weighted avg     0.9814    0.9810    0.9810     22312
+
+Confusion matrix:
+[[10016    57]
+ [  368 11871]]
+
+Hash_Group_Binary_Full
+              precision    recall  f1-score   support
+
+      benign     0.9637    0.9959    0.9795     10073
+      attack     0.9966    0.9691    0.9826     12239
+
+    accuracy                         0.9812     22312
+   macro avg     0.9801    0.9825    0.9811     22312
+weighted avg     0.9817    0.9812    0.9812     22312
+
+Confusion matrix:
+[[10032    41]
+ [  378 11861]]
+
+Time_Group_Multi_Top15
+              precision    recall  f1-score   support
+
+      benign     0.8957    0.9980    0.9441     19377
+  bruteforce     0.8750    0.2288    0.3627       306
+        ddos     0.9112    0.8263    0.8667      2982
+         dos     0.9248    0.8513    0.8865      2804
+     malware     0.9087    0.9277    0.9181      1245
+        mitm     0.9750    0.8255    0.8941      1559
+       recon     0.9383    0.6944    0.7982      4624
+         web     0.9923    0.8377    0.9085       462
+
+    accuracy                         0.9083     33359
+   macro avg     0.9276    0.7737    0.8223     33359
+weighted avg     0.9108    0.9083    0.9030     33359
+
+Confusion matrix:
+[[19338     0     0     0     2     2    33     2]
+ [  153    70    16    19    40     1     7     0]
+ [  351     3  2464   101     6    14    43     0]
+ [  212     1   176  2387     2     8    18     0]
+ [   67     2     1    14  1155     3     3     0]
+ [   23     1    38    45    59  1287   106     0]
+ [ 1373     3     9    15     7     5  3211     1]
+ [   74     0     0     0     0     0     1   387]]
+
+Time_Group_Multi_Full
+              precision    recall  f1-score   support
+
+      benign     0.8967    0.9975    0.9444     19377
+  bruteforce     0.8350    0.2810    0.4205       306
+        ddos     0.9527    0.8508    0.8988      2982
+         dos     0.9662    0.8670    0.9139      2804
+     malware     0.9445    0.9301    0.9373      1245
+        mitm     0.9722    0.8974    0.9333      1559
+       recon     0.9357    0.7018    0.8020      4624
+         web     0.9974    0.8377    0.9106       462
+
+    accuracy                         0.9165     33359
+   macro avg     0.9375    0.7954    0.8451     33359
+weighted avg     0.9191    0.9165    0.9120     33359
+
+Confusion matrix:
+[[19329     1     0     0     2     9    36     0]
+ [  151    86     6    14    17     1    30     1]
+ [  345     3  2537    45    11    17    24     0]
+ [  212     1   113  2431     3     5    39     0]
+ [   67     7     1     6  1158     2     4     0]
+ [   22     1     6    11    30  1399    90     0]
+ [ 1355     4     0     9     5     6  3245     0]
+ [   75     0     0     0     0     0     0   387]]
+
+Time_Group_Binary_Top15
+              precision    recall  f1-score   support
+
+      benign     0.8962    0.9971    0.9440     19377
+      attack     0.9952    0.8400    0.9110     13982
+
+    accuracy                         0.9312     33359
+   macro avg     0.9457    0.9185    0.9275     33359
+weighted avg     0.9377    0.9312    0.9302     33359
+
+Confusion matrix:
+[[19320    57]
+ [ 2237 11745]]
+
+Time_Group_Binary_Full
+              precision    recall  f1-score   support
+
+      benign     0.8971    0.9966    0.9443     19377
+      attack     0.9945    0.8417    0.9117     13982
+
+    accuracy                         0.9317     33359
+   macro avg     0.9458    0.9191    0.9280     33359
+weighted avg     0.9380    0.9317    0.9306     33359
+
+Confusion matrix:
+[[19312    65]
+ [ 2214 11768]]

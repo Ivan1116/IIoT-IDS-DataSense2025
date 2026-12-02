@@ -1,0 +1,3 @@
+Model,Training_Device,Features,Training_Time_s,Model_Size_MB
+XGBoost Full,cuda:0,71,2.4713397000159603,3.1634340286254883
+XGBoost Top 25,cuda:0,25,1.6487440999771934,3.256437301635742

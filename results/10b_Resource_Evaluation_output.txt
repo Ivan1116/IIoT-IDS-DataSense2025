@@ -1,0 +1,66 @@
+DataSense 2025 - CPU Resource Evaluation (1s validation only)
+Same validation rows for all models; no test evaluation. Fresh process per model/thread count. CPU only.
+Model-only and selected numeric preprocessing + inference are separate. RSS is sampled working set; no packet extraction or true end-to-end latency.
+CPU affinity enforced; aggregate CPU timing over three rounds >= 1 second each; invalid CPU readings flagged. CPU utilization includes batch-loop overhead; throughput uses summed prediction-call durations. Single-row 600 calls in one process.
+Training time not re-benchmarked; SVM omitted because of different training set. JSON vs joblib file sizes format dependent.
+
+{
+  "Python": "3.11.18 | packaged by Anaconda, Inc. | (main, Oct 26 2026, 18:13:29) [MSC v.1942 64 bit (AMD64)]",
+  "Platform": "Windows-10-10.0.26300-SP0",
+  "CPU": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "Logical_CPU": 28,
+  "RAM_GiB": 47.74728012084961,
+  "XGBoost": "3.2.0",
+  "sklearn": "1.9.1",
+  "Threads": [
+    1,
+    4
+  ],
+  "Seed": 42,
+  "Validation_rows_sampled": 1024,
+  "Batch_size": 256,
+  "Batch_repeats": 10,
+  "Single_repeats": 600
+}
+
+Benchmark results
+        Model   Task  Features  Threads                           Mode  Model_Size_MiB  Transform_Size_KiB  Load_Time_s  Preload_RSS_MiB  Loaded_RSS_MiB  Load_RSS_Delta_MiB  Sampled_Peak_RSS_MiB  Single_P50_ms  Single_P95_ms  Batch_P50_ms  Throughput_rows_s  CPU_Percent  CPU_Wall_s  CPU_Time_s  Batch_Calls CPU_Affinity  CPU_Valid
+  Multi_Top15  Multi        15        1                     Model_only       16.223437            0.910156     0.629181       154.210938      284.941406          130.730469            287.285156        1.68805       2.105450       9.15440       26652.398478    95.595247    3.007472    2.875000          313          [0]       True
+  Multi_Top15  Multi        15        1 Selected_preprocess_plus_model       16.223437            0.910156     0.629181       154.210938      284.941406          130.730469            287.355469        1.73940       2.342135      12.73905       20316.531832    94.002826    3.025175    2.843750          240          [0]       True
+ Binary_Top15 Binary        15        1                     Model_only        2.151314            0.910156     0.352937       154.605469      269.089844          114.484375            270.089844        1.08905       1.791205       3.44410       68853.919786    93.610458    3.004472    2.812500          807          [0]       True
+ Binary_Top15 Binary        15        1 Selected_preprocess_plus_model        2.151314            0.910156     0.352937       154.605469      269.089844          114.484375            270.203125        0.96890       1.803445       1.43390      132645.426215    98.253962    3.005604    2.953125         1555          [0]       True
+  Multi_Top25  Multi        25        1                     Model_only       16.453080            1.027344     0.628780       154.597656      286.472656          131.875000            288.710938        1.66715       2.056805       9.26950       27255.173577    97.912694    3.016080    2.953125          321          [0]       True
+  Multi_Top25  Multi        25        1 Selected_preprocess_plus_model       16.453080            1.027344     0.628780       154.597656      286.472656          131.875000            288.921875        1.70250       2.108155       9.29240       26815.061963    94.004706    3.008493    2.828125          315          [0]       True
+ Binary_Top25 Binary        25        1                     Model_only        2.083925            1.027344     0.174935       154.296875      271.472656          117.175781            272.332031        0.42260       0.589175       1.36270      180265.152715    92.114963    3.002362    2.765625         2111          [0]       True
+ Binary_Top25 Binary        25        1 Selected_preprocess_plus_model        2.083925            1.027344     0.174935       154.296875      271.472656          117.175781            272.390625        0.43695       0.594490       1.38210      178019.578175    93.672399    3.002485    2.812500         2085          [0]       True
+ Multi_Full71  Multi        71        1                     Model_only       15.754451            1.566406     0.607640       155.148438      287.195312          132.046875            289.574219        1.63485       2.080675       9.26725       27231.760266    95.537190    3.009299    2.875000          320          [0]       True
+ Multi_Full71  Multi        71        1 Selected_preprocess_plus_model       15.754451            1.566406     0.607640       155.148438      287.195312          132.046875            289.625000        1.65380       2.063045       9.32150       27140.213946    94.997302    3.009954    2.859375          319          [0]       True
+Binary_Full71 Binary        71        1                     Model_only        2.157077            1.566406     0.164739       155.148438      269.890625          114.742188            270.863281        0.43870       0.611810       1.41995      173062.838109    92.678377    3.000970    2.781250         2026          [0]       True
+Binary_Full71 Binary        71        1 Selected_preprocess_plus_model        2.157077            1.566406     0.164739       155.148438      269.890625          114.742188            270.933594        0.44720       0.614045       1.44920      169333.698174    97.851149    3.002009    2.937500         1983          [0]       True
+Random_Forest  Multi        71        1                     Model_only       97.731103                 NaN     0.170083       155.003906      267.410156          112.406250            268.132812        3.80455       4.303275       7.13510       35353.576365    97.729625    3.005742    2.937500          415          [0]       True
+          KNN  Multi        71        1                     Model_only       44.287188                 NaN     0.069229       155.066406      204.710938           49.644531            207.945312       14.86940      18.591125     187.99105        1346.397220    90.668386    5.704166    5.171875           30          [0]       True
+  Multi_Top15  Multi        15        4                     Model_only       16.223437            0.910156     0.663649       155.183594      289.992188          134.808594            292.253906        0.92120       1.095500       4.30985       55917.079604   392.493490    3.005623   11.796875          656 [0, 1, 2, 3]       True
+  Multi_Top15  Multi        15        4 Selected_preprocess_plus_model       16.223437            0.910156     0.663649       155.183594      289.992188          134.808594            292.320312        1.07940       1.272370       4.59400       54244.752858   393.780616    3.003735   11.828125          636 [0, 1, 2, 3]       True
+ Binary_Top15 Binary        15        4                     Model_only        2.151314            0.910156     0.173395       154.933594      270.054688          115.121094            270.855469        0.37665       0.479860       1.01315      251518.911113   395.048621    3.002004   11.859375         2942 [0, 1, 2, 3]       True
+ Binary_Top15 Binary        15        4 Selected_preprocess_plus_model        2.151314            0.910156     0.173395       154.933594      270.054688          115.121094            270.906250        0.43595       0.561240       0.93320      264471.422541   383.665748    3.001473   11.515625         3093 [0, 1, 2, 3]       True
+  Multi_Top25  Multi        25        4                     Model_only       16.453080            1.027344     0.629654       154.839844      291.164062          136.324219            293.519531        0.92475       1.116225       4.48185       56127.576417   382.894549    3.003438   11.500000          658 [0, 1, 2, 3]       True
+  Multi_Top25  Multi        25        4 Selected_preprocess_plus_model       16.453080            1.027344     0.629654       154.839844      291.164062          136.324219            293.605469        1.05420       1.307615       4.63020       53848.549422   392.850085    3.006872   11.812500          632 [0, 1, 2, 3]       True
+ Binary_Top25 Binary        25        4                     Model_only        2.083925            1.027344     0.160657       154.871094      272.539062          117.667969            273.605469        0.38340       0.469120       0.88210      270379.828762   395.651940    3.001375   11.875000         3162 [0, 1, 2, 3]       True
+ Binary_Top25 Binary        25        4 Selected_preprocess_plus_model        2.083925            1.027344     0.160657       154.871094      272.539062          117.667969            273.667969        0.42330       0.539840       0.95160      258879.722586   393.134985    3.000719   11.796875         3027 [0, 1, 2, 3]       True
+ Multi_Full71  Multi        71        4                     Model_only       15.754451            1.566406     0.638512       155.859375      286.742188          130.882812            289.132812        0.90765       1.050505       4.90220       51075.309737   389.999350    3.004813   11.718750          599 [0, 1, 2, 3]       True
+ Multi_Full71  Multi        71        4 Selected_preprocess_plus_model       15.754451            1.566406     0.638512       155.859375      286.742188          130.882812            289.253906        1.19445       1.421715       4.82240       50489.830311   392.564951    3.009056   11.812500          593 [0, 1, 2, 3]       True
+Binary_Full71 Binary        71        4                     Model_only        2.157077            1.566406     0.168793       155.601562      272.937500          117.335938            271.167969        0.39080       0.479410       0.91430      264865.148503   378.510692    3.001071   11.359375         3097 [0, 1, 2, 3]       True
+Binary_Full71 Binary        71        4 Selected_preprocess_plus_model        2.157077            1.566406     0.168793       155.601562      272.937500          117.335938            271.296875        0.44400       0.545605       1.00000      246424.102985   384.640791    3.001989   11.546875         2883 [0, 1, 2, 3]       True
+Random_Forest  Multi        71        4                     Model_only       97.731103                 NaN     0.177243       155.445312      267.687500          112.242188            269.054688       12.75585      13.699560      22.52910       13194.079420    84.106857    3.046719    2.562500          157 [0, 1, 2, 3]       True
+          KNN  Multi        71        4                     Model_only       44.287188                 NaN     0.074142       155.515625      205.238281           49.722656            212.175781        7.38315      10.967380      86.51690        2957.382026   393.087689    3.116353   12.250000           36 [0, 1, 2, 3]       True
+
+Top15 vs Full
+  Task                           Mode  Threads  Latency_P95_Reduction_pct  Throughput_Change_pct  Model_Size_Reduction_pct  Peak_RSS_Change_MiB
+ Multi                     Model_only        1                  -1.190719              -2.127522                 -2.976851            -2.289062
+ Multi                     Model_only        4                  -4.283178               9.479668                 -2.976851             3.121094
+Binary                     Model_only        1                -192.771449             -60.214497                  0.267170            -0.773438
+Binary                     Model_only        4                  -0.093865              -5.038880                  0.267170            -0.312500
+ Multi Selected_preprocess_plus_model        1                 -13.528062             -25.142330                 -2.976851            -2.269531
+ Multi Selected_preprocess_plus_model        4                  10.504567               7.436988                 -2.976851             3.066406
+Binary Selected_preprocess_plus_model        1                -193.699159             -21.666256                  0.267170            -0.730469
+Binary Selected_preprocess_plus_model        4                  -2.865626               7.323683                  0.267170            -0.390625

@@ -1,0 +1,17 @@
+dataset/
+models/
+cache/
+logs/
+papers/
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+*.zip
+*.joblib
+*.pkl
+*.parquet
+*.npz
+.env
+.env.*
+.venv/
+Thumbs.db

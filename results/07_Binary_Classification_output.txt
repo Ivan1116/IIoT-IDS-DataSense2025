@@ -1,0 +1,180 @@
+DataSense 2025 - Binary Classification (Validation Only)
+Training: (159033, 71), Validation: (34079, 71)
+Training counts: [95760 63273], Validation counts: [20520 13559]
+Transferred hyperparameters (not binary-optimized):
+{
+  "objective": "binary:logistic",
+  "eval_metric": "logloss",
+  "learning_rate": 0.1,
+  "max_depth": 8,
+  "n_estimators": 300,
+  "subsample": 0.9,
+  "colsample_bytree": 0.8,
+  "reg_alpha": 1,
+  "reg_lambda": 1,
+  "tree_method": "hist",
+  "device": "cuda",
+  "random_state": 42,
+  "n_jobs": 16,
+  "verbosity": 0
+}
+Binary Extra Trees time (s): 1.189794
+
+Feature ranking
+ Rank                              Feature  Importance
+    1              network_packet-size_min    0.087728
+    2                      network_mss_avg    0.075143
+    3                      network_mss_min    0.067348
+    4                      network_mss_max    0.058808
+    5                      network_ttl_avg    0.044346
+    6            network_header-length_avg    0.037221
+    7            network_header-length_min    0.033920
+    8                network_tcp-flags_min    0.029127
+    9            network_packets_dst_count    0.028603
+   10            network_packets_all_count    0.028374
+   11            network_header-length_max    0.026916
+   12                      network_ttl_min    0.023673
+   13               network_time-delta_min    0.023529
+   14                 log_data-types_count    0.022557
+   15               network_time-delta_avg    0.020701
+   16              network_window-size_min    0.019909
+   17    network_window-size_std_deviation    0.018928
+   18               network_time-delta_max    0.018597
+   19                      network_ttl_max    0.017856
+   20              network_window-size_max    0.017456
+   21            network_ttl_std_deviation    0.015818
+   22              network_window-size_avg    0.015444
+   23                 network_ip-flags_avg    0.014924
+   24          network_protocols_dst_count    0.013689
+   25           network_fragmented-packets    0.012698
+   26                network_ip-length_avg    0.011555
+   27       network_ip-flags_std_deviation    0.010982
+   28               network_macs_dst_count    0.010891
+   29              network_ports_all_count    0.010274
+   30              network_ports_src_count    0.010096
+   31                 network_ip-flags_min    0.007822
+   32                network_ip-length_min    0.007685
+   33                 network_ip-flags_max    0.007577
+   34           network_payload-length_max    0.007411
+   35           network_payload-length_avg    0.007289
+   36               network_macs_src_count    0.007212
+   37              network_packet-size_max    0.007078
+   38     network_time-delta_std_deviation    0.007055
+   39          network_protocols_all_count    0.006873
+   40      network_ip-length_std_deviation    0.006728
+   41                network_ip-length_max    0.006640
+   42          network_protocols_src_count    0.006587
+   43          network_fragmentation-score    0.006323
+   44                network_tcp-flags_avg    0.006317
+   45                network_ips_src_count    0.006149
+   46               network_macs_all_count    0.006138
+   47              network_packet-size_avg    0.005915
+   48             network_interval-packets    0.005839
+   49    network_packet-size_std_deviation    0.005289
+   50           network_payload-length_min    0.005192
+   51 network_payload-length_std_deviation    0.004350
+   52                network_ips_all_count    0.003485
+   53                   log_messages_count    0.003146
+   54                network_ips_dst_count    0.003009
+   55            network_packets_src_count    0.003001
+   56          network_tcp-flags-rst_count    0.002984
+   57          network_tcp-flags-ack_count    0.002945
+   58          network_tcp-flags-psh_count    0.002904
+   59                  log_data-ranges_min    0.002126
+   60      network_tcp-flags_std_deviation    0.002095
+   61                  log_data-ranges_avg    0.001862
+   62                network_tcp-flags_max    0.001715
+   63              network_ports_dst_count    0.001501
+   64                  log_data-ranges_max    0.001249
+   65        log_data-ranges_std_deviation    0.001191
+   66          network_tcp-flags-fin_count    0.001172
+   67          network_tcp-flags-syn_count    0.000471
+   68                log_interval-messages    0.000362
+   69          network_tcp-flags-urg_count    0.000090
+   70            network_mss_std_deviation    0.000089
+   71  network_header-length_std_deviation    0.000024
+
+Results
+                      Model  Features  Accuracy  Macro_F1  Attack_Precision  Attack_Recall  Attack_F1      FAR  Miss_Rate  ROC_AUC  Average_Precision    TN  FP   FN    TP  Training_Time_s  Model_Size_MiB
+              Binary Top 15        15  0.943690  0.939721          0.994226       0.863486   0.924255 0.003314   0.136514 0.960040           0.944010 20452  68 1851 11708         1.110405        2.151314
+              Binary Top 25        25  0.943836  0.939881          0.994312       0.863781   0.924461 0.003265   0.136219 0.960298           0.944187 20453  67 1847 11712         0.997985        2.083925
+             Binary Full 71        71  0.944159  0.940234          0.994485       0.864444   0.924916 0.003168   0.135556 0.960895           0.944651 20455  65 1838 11721         1.328107        2.157077
+Multiclass Top 15 collapsed        15  0.943455  0.939405          0.996670       0.860757   0.923741 0.001901   0.139243      NaN                NaN 20481  39 1888 11671              NaN             NaN
+Multiclass Top 25 collapsed        25  0.943983  0.939981          0.997014       0.861789   0.924483 0.001706   0.138211      NaN                NaN 20485  35 1874 11685              NaN             NaN
+
+Provisional candidate: Binary Top 15
+
+======================================================================
+Binary Top 15
+              precision    recall  f1-score   support
+
+      Benign     0.9170    0.9967    0.9552     20520
+      Attack     0.9942    0.8635    0.9243     13559
+
+    accuracy                         0.9437     34079
+   macro avg     0.9556    0.9301    0.9397     34079
+weighted avg     0.9477    0.9437    0.9429     34079
+
+Confusion matrix:
+[[20452    68]
+ [ 1851 11708]]
+
+======================================================================
+Binary Top 25
+              precision    recall  f1-score   support
+
+      Benign     0.9172    0.9967    0.9553     20520
+      Attack     0.9943    0.8638    0.9245     13559
+
+    accuracy                         0.9438     34079
+   macro avg     0.9557    0.9303    0.9399     34079
+weighted avg     0.9479    0.9438    0.9430     34079
+
+Confusion matrix:
+[[20453    67]
+ [ 1847 11712]]
+
+======================================================================
+Binary Full 71
+              precision    recall  f1-score   support
+
+      Benign     0.9176    0.9968    0.9556     20520
+      Attack     0.9945    0.8644    0.9249     13559
+
+    accuracy                         0.9442     34079
+   macro avg     0.9560    0.9306    0.9402     34079
+weighted avg     0.9482    0.9442    0.9434     34079
+
+Confusion matrix:
+[[20455    65]
+ [ 1838 11721]]
+
+======================================================================
+Multiclass Top 15 collapsed
+              precision    recall  f1-score   support
+
+      Benign     0.9156    0.9981    0.9551     20520
+      Attack     0.9967    0.8608    0.9237     13559
+
+    accuracy                         0.9435     34079
+   macro avg     0.9561    0.9294    0.9394     34079
+weighted avg     0.9479    0.9435    0.9426     34079
+
+Confusion matrix:
+[[20481    39]
+ [ 1888 11671]]
+
+======================================================================
+Multiclass Top 25 collapsed
+              precision    recall  f1-score   support
+
+      Benign     0.9162    0.9983    0.9555     20520
+      Attack     0.9970    0.8618    0.9245     13559
+
+    accuracy                         0.9440     34079
+   macro avg     0.9566    0.9300    0.9400     34079
+weighted avg     0.9483    0.9440    0.9431     34079
+
+Confusion matrix:
+[[20485    35]
+ [ 1874 11685]]

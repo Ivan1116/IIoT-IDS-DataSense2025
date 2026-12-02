@@ -1,0 +1,32 @@
+{
+    "Top25 Stage1": {
+        "Best_Params": {
+            "xgb__learning_rate": 0.1,
+            "xgb__max_depth": 8,
+            "xgb__n_estimators": 300
+        },
+        "Best_CV_Macro_F1": 0.9060324075281159
+    },
+    "Top25 Stage2": {
+        "Best_Params": {
+            "xgb__colsample_bytree": 0.8,
+            "xgb__subsample": 0.9
+        },
+        "Best_CV_Macro_F1": 0.9061127915163474
+    },
+    "Full Stage1": {
+        "Best_Params": {
+            "xgb__learning_rate": 0.1,
+            "xgb__max_depth": 8,
+            "xgb__n_estimators": 300
+        },
+        "Best_CV_Macro_F1": 0.9132511020054236
+    },
+    "Full Stage2": {
+        "Best_Params": {
+            "xgb__colsample_bytree": 0.7,
+            "xgb__subsample": 0.9
+        },
+        "Best_CV_Macro_F1": 0.9140077112796238
+    }
+}

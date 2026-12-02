@@ -1,0 +1,9 @@
+Class_ID,Class_Name
+0,benign
+1,bruteforce
+2,ddos
+3,dos
+4,malware
+5,mitm
+6,recon
+7,web

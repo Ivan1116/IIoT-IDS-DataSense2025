@@ -1,0 +1,4 @@
+Split,Train,Validation,Purged,Validation_Hash_Overlap,Validation_Time_Block_Overlap,Train_Time_Groups,Val_Time_Groups
+Random,159033,34079,0,0.3511546700313976,1.0,585,579
+Hash_Group,170800,22312,0,0.0,1.0,585,579
+Time_Group,159389,33359,364,0.3476423154171288,0.0,481,104

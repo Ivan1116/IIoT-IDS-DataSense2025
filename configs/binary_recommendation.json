@@ -1,0 +1,6 @@
+{
+  "candidate": "Binary Top 15",
+  "max_macro_f1_loss": 0.01,
+  "max_far": 0.01,
+  "threshold": 0.5
+}

@@ -1,0 +1,85 @@
+{
+  "window_seconds": 1,
+  "threshold": 0.5,
+  "selection": "Top15 fixed from validation, no test-based selection",
+  "models": [
+    {
+      "Model": "Multi_Top15",
+      "Task": "Multi",
+      "Features": 15,
+      "Path": "C:\\IIoT_IDS_DataSense2025\\models\\ablation\\xgboost_top15.json",
+      "SHA256": "d3438f6f9a0d14152eb2ab628a6cd57d0d932a0cfc429051d196240c4708511a",
+      "Primary": true
+    },
+    {
+      "Model": "Multi_Top25",
+      "Task": "Multi",
+      "Features": 25,
+      "Path": "C:\\IIoT_IDS_DataSense2025\\models\\ablation\\xgboost_top25.json",
+      "SHA256": "55e7085e27ddd539248debbb9257a648f95e6ae7eebc1f79e05d7d77b7bd601a",
+      "Primary": false
+    },
+    {
+      "Model": "Multi_Full71",
+      "Task": "Multi",
+      "Features": 71,
+      "Path": "C:\\IIoT_IDS_DataSense2025\\models\\ablation\\xgboost_top71.json",
+      "SHA256": "5954b1f419a60a60eb16a314939cc248d0cf51529a2971db38ba8701a2d7f46e",
+      "Primary": false
+    },
+    {
+      "Model": "Binary_Top15",
+      "Task": "Binary",
+      "Features": 15,
+      "Path": "C:\\IIoT_IDS_DataSense2025\\models\\binary\\xgboost_top15.json",
+      "SHA256": "e419a34a9c2116e6089431d64d0a92de00507abe31f304ff8af2e02c102edb28",
+      "Primary": true
+    },
+    {
+      "Model": "Binary_Top25",
+      "Task": "Binary",
+      "Features": 25,
+      "Path": "C:\\IIoT_IDS_DataSense2025\\models\\binary\\xgboost_top25.json",
+      "SHA256": "18405bf2a0be41b0ce4ea9c9fb93899ba2a3c34cbe2f8369c6f69ad95457e755",
+      "Primary": false
+    },
+    {
+      "Model": "Binary_Full71",
+      "Task": "Binary",
+      "Features": 71,
+      "Path": "C:\\IIoT_IDS_DataSense2025\\models\\binary\\xgboost_top71.json",
+      "SHA256": "40151896d1c8b6856c309b396a323473783f9b675efc4452c1d0852688627171",
+      "Primary": false
+    },
+    {
+      "Model": "Random_Forest",
+      "Task": "Multi",
+      "Features": 71,
+      "Path": "C:\\IIoT_IDS_DataSense2025\\models\\random_forest_full.joblib",
+      "SHA256": "ed6ddf0f593b6ff44f73c9693f62cda3cbea0763798d0ecf5c775d8205c1710a",
+      "Primary": false
+    },
+    {
+      "Model": "KNN",
+      "Task": "Multi",
+      "Features": 71,
+      "Path": "C:\\IIoT_IDS_DataSense2025\\models\\knn_full.joblib",
+      "SHA256": "31c06afd3b9a001b17fdbda9bf1c2d3cab12186a19690f5f0b16b77bb7e17382",
+      "Primary": false
+    }
+  ],
+  "artifact_hashes": {
+    "C:\\IIoT_IDS_DataSense2025\\configs\\feature_columns.json": "2a11d95907fa2e4df940e5781473fb94c16562cf576c812f0138f73052d68ba7",
+    "C:\\IIoT_IDS_DataSense2025\\configs\\ablation_feature_sets.json": "2b7947b4224dc087403f62b6dc8dd82b9eb95179e23be57eddd2fb7c36c016f8",
+    "C:\\IIoT_IDS_DataSense2025\\configs\\binary_feature_sets.json": "5121969edf7b6ef4419459991822f5db402337f98abde7f060abf9f2bbc939c2",
+    "C:\\IIoT_IDS_DataSense2025\\models\\optimized_preprocessor_Top25.joblib": "d191a675e44ec1b0822d81d42d65f0dfc51c40592bbde83259ee767b7dc49962",
+    "C:\\IIoT_IDS_DataSense2025\\models\\binary\\preprocessor.joblib": "71e2d55c5d12f84dc3bdf249d4fbc7cf2b394c0550682ad5ab660a0ed137430d",
+    "C:\\IIoT_IDS_DataSense2025\\models\\label_encoder.joblib": "bd3b6909b985240082fda53aa041b677d0ede4e3c86ea24d719656a0a94e6f0b",
+    "C:\\IIoT_IDS_DataSense2025\\dataset\\processed\\random_split_indices.npz": "6bd2296632f21895a4c725aebc53d0350c0a027acce17b0d7fc5b4e882e5d4d9",
+    "C:\\IIoT_IDS_DataSense2025\\dataset\\processed\\datasense_1sec_splits.npz": "09e8ed23ef89aa9196e047e6c2c124553319665707ba3b963a236bdb25b3bca5",
+    "C:\\IIoT_IDS_DataSense2025\\dataset\\processed\\datasense_1sec_cleaned.parquet": "4df229a3af015252d65f23072a4ceb1d9838e84e98e89124587827eeab636db9",
+    "C:\\IIoT_IDS_DataSense2025\\models\\median_imputer.joblib": "04029cb501a6d243d5609cc5090cbb019eba9e4ea0a3c3f562e7f877228849b6",
+    "C:\\IIoT_IDS_DataSense2025\\models\\robust_scaler.joblib": "4876037d1bf223a9b6ec63518373bec15af007d87abdf8b017d281c09868dc31",
+    "C:\\IIoT_IDS_DataSense2025\\configs\\final_features.json": "2a11d95907fa2e4df940e5781473fb94c16562cf576c812f0138f73052d68ba7"
+  }
+}

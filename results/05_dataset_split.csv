@@ -1,0 +1,4 @@
+Dataset,Samples,Percentage
+Training,159033,70.0
+Validation,34079,15.0
+Testing,34079,15.0

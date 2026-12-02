@@ -1,0 +1,255 @@
+DataSense 2025 — Final original held-out random test (1s)
+Frozen saved models, no retraining or test-based selection. Random held-out is not independent by feature hash, time, device or session. Prior validation selects Top15 candidates. SVM omitted (different training size).
+Train=159033, Validation=34079, Test=34079
+Test class counts:
+benign        20520
+recon          5048
+dos            2763
+ddos           2709
+mitm           1209
+malware        1131
+web             419
+bruteforce      280
+
+Validation artifact check
+        Model  Saved_Macro_F1  Reproduced_Macro_F1  Absolute_Difference
+  Multi_Top15        0.906685             0.906685                  0.0
+  Multi_Top25        0.908677             0.908677                  0.0
+ Multi_Full71        0.915536             0.915536                  0.0
+ Binary_Top15        0.939721             0.939721                  0.0
+ Binary_Top25        0.939881             0.939881                  0.0
+Binary_Full71        0.940234             0.940234                  0.0
+Random_Forest        0.910817             0.910817                  0.0
+          KNN        0.799625             0.799625                  0.0
+
+Final test metrics
+                Model   Task  Features  Accuracy  Macro_Precision  Macro_Recall  Macro_F1  Weighted_F1      FAR  Detection_Rate  Miss_Rate  ROC_AUC  Average_Precision    TN  FP   FN    TP
+          Multi_Top15  Multi        15  0.936647         0.964858      0.857635  0.904833     0.934671 0.001365        0.865698   0.134302      NaN                NaN 20492  28 1821 11738
+          Multi_Top25  Multi        25  0.938026         0.967014      0.860764  0.907675     0.936147 0.001608        0.866214   0.133786      NaN                NaN 20487  33 1814 11745
+         Multi_Full71  Multi        71  0.940931         0.972249      0.869852  0.915191     0.939188 0.001754        0.868501   0.131499      NaN                NaN 20484  36 1783 11776
+         Binary_Top15 Binary        15  0.945861         0.957574      0.932589  0.942081     0.945103 0.002437        0.867616   0.132384 0.959757           0.944617 20470  50 1795 11764
+         Binary_Top25 Binary        25  0.946389         0.958064      0.933191  0.942654     0.945643 0.002193        0.868574   0.131426 0.960442           0.945154 20475  45 1782 11777
+        Binary_Full71 Binary        71  0.946507         0.958010      0.933413  0.942794     0.945771 0.002485        0.869312   0.130688 0.961274           0.945754 20469  51 1772 11787
+        Random_Forest  Multi        71  0.934975         0.959916      0.866544  0.908015     0.933313 0.011257        0.869091   0.130909      NaN                NaN 20289 231 1775 11784
+                  KNN  Multi        71  0.904721         0.875836      0.732642  0.791394     0.900109 0.005556        0.807803   0.192197      NaN                NaN 20406 114 2606 10953
+Multi_Top15_collapsed Binary        15  0.945744         0.958004      0.932167  0.941911     0.944959 0.001365        0.865698   0.134302      NaN                NaN 20492  28 1821 11738
+Multi_Top25_collapsed Binary        25  0.945802         0.957928      0.932303  0.941985     0.945025 0.001608        0.866214   0.133786      NaN                NaN 20487  33 1814 11745
+
+Overlap audit
+Representation  Test_Rows  Train_Matches  Train_Match_Rate  Validation_Matches  Validation_Match_Rate  Development_Match_Rate
+         Raw71      34079          12040          0.353297               11956               0.350832                0.353649
+   Multi_Top15      34079          12076          0.354353               11986               0.351712                0.354852
+  Multi_Full71      34079          12040          0.353297               11956               0.350832                0.353649
+  Binary_Top15      34079          12373          0.363068               12085               0.354617                0.364653
+ Binary_Full71      34079          12040          0.353297               11956               0.350832                0.353649
+
+Seen/unseen descriptive performance
+        Model        Group  Samples  Classes_present  Accuracy  Macro_F1_fixed_labels
+  Multi_Top15   Train_seen    12076                8  0.879927               0.129047
+  Multi_Top15 Train_unseen    22003                8  0.967777               0.961175
+ Multi_Full71   Train_seen    12040                8  0.881395               0.167281
+ Multi_Full71 Train_unseen    22039                8  0.973456               0.970758
+ Binary_Top15   Train_seen    12373                2  0.884507               0.499479
+ Binary_Top15 Train_unseen    21706                2  0.980835               0.980646
+Binary_Full71   Train_seen    12040                2  0.881811               0.496350
+Binary_Full71 Train_unseen    22039                2  0.981850               0.981721
+
+Multi_Top15
+              precision    recall  f1-score   support
+
+      benign     0.9184    0.9986    0.9568     20520
+  bruteforce     0.9645    0.6786    0.7966       280
+        ddos     0.9667    0.8690    0.9152      2709
+         dos     0.9792    0.9211    0.9493      2763
+     malware     0.9680    0.9089    0.9375      1131
+        mitm     0.9552    0.8825    0.9175      1209
+       recon     0.9725    0.7718    0.8606      5048
+         web     0.9943    0.8305    0.9051       419
+
+    accuracy                         0.9366     34079
+   macro avg     0.9649    0.8576    0.9048     34079
+weighted avg     0.9395    0.9366    0.9347     34079
+
+Confusion Matrix:
+[[20492     1     0     0     3     1    22     1]
+ [   74   190     1     1     4     3     7     0]
+ [  251     1  2354    47     8    16    31     1]
+ [  133     1    58  2545     5     5    16     0]
+ [   66     3     4     0  1028     8    22     0]
+ [  114     0     6     1     9  1067    12     0]
+ [ 1112     1    12     5     5    17  3896     0]
+ [   71     0     0     0     0     0     0   348]]
+
+Multi_Top25
+              precision    recall  f1-score   support
+
+      benign     0.9187    0.9984    0.9569     20520
+  bruteforce     0.9648    0.6857    0.8017       280
+        ddos     0.9730    0.8771    0.9225      2709
+         dos     0.9888    0.9262    0.9565      2763
+     malware     0.9690    0.9134    0.9404      1131
+        mitm     0.9552    0.8809    0.9165      1209
+       recon     0.9724    0.7740    0.8619      5048
+         web     0.9943    0.8305    0.9051       419
+
+    accuracy                         0.9380     34079
+   macro avg     0.9670    0.8608    0.9077     34079
+weighted avg     0.9409    0.9380    0.9361     34079
+
+Confusion Matrix:
+[[20487     1     0     0     3     0    28     1]
+ [   74   192     1     0     4     3     6     0]
+ [  253     0  2376    27     6    18    28     1]
+ [  134     1    43  2559     4     5    17     0]
+ [   66     3     3     0  1033     8    18     0]
+ [  113     0     6     0    11  1065    14     0]
+ [ 1103     2    13     2     5    16  3907     0]
+ [   71     0     0     0     0     0     0   348]]
+
+Multi_Full71
+              precision    recall  f1-score   support
+
+      benign     0.9199    0.9982    0.9575     20520
+  bruteforce     0.9704    0.7036    0.8157       280
+        ddos     0.9864    0.8819    0.9312      2709
+         dos     0.9878    0.9349    0.9606      2763
+     malware     0.9766    0.9240    0.9496      1131
+        mitm     0.9657    0.9090    0.9365      1209
+       recon     0.9768    0.7767    0.8654      5048
+         web     0.9943    0.8305    0.9051       419
+
+    accuracy                         0.9409     34079
+   macro avg     0.9722    0.8699    0.9152     34079
+weighted avg     0.9440    0.9409    0.9392     34079
+
+Confusion Matrix:
+[[20484     1     0     1     0     4    29     1]
+ [   73   197     0     0     2     3     5     0]
+ [  250     0  2389    27     6    16    20     1]
+ [  134     1    19  2583     2     4    20     0]
+ [   67     3     2     0  1045     4    10     0]
+ [   87     0     7     0     7  1099     9     0]
+ [ 1101     1     5     4     8     8  3921     0]
+ [   71     0     0     0     0     0     0   348]]
+
+Binary_Top15
+              precision    recall  f1-score   support
+
+      benign     0.9194    0.9976    0.9569     20520
+      attack     0.9958    0.8676    0.9273     13559
+
+    accuracy                         0.9459     34079
+   macro avg     0.9576    0.9326    0.9421     34079
+weighted avg     0.9498    0.9459    0.9451     34079
+
+Confusion Matrix:
+[[20470    50]
+ [ 1795 11764]]
+
+Binary_Top25
+              precision    recall  f1-score   support
+
+      benign     0.9199    0.9978    0.9573     20520
+      attack     0.9962    0.8686    0.9280     13559
+
+    accuracy                         0.9464     34079
+   macro avg     0.9581    0.9332    0.9427     34079
+weighted avg     0.9503    0.9464    0.9456     34079
+
+Confusion Matrix:
+[[20475    45]
+ [ 1782 11777]]
+
+Binary_Full71
+              precision    recall  f1-score   support
+
+      benign     0.9203    0.9975    0.9574     20520
+      attack     0.9957    0.8693    0.9282     13559
+
+    accuracy                         0.9465     34079
+   macro avg     0.9580    0.9334    0.9428     34079
+weighted avg     0.9503    0.9465    0.9458     34079
+
+Confusion Matrix:
+[[20469    51]
+ [ 1772 11787]]
+
+Random_Forest
+              precision    recall  f1-score   support
+
+      benign     0.9196    0.9887    0.9529     20520
+  bruteforce     0.9557    0.6929    0.8033       280
+        ddos     0.9739    0.8819    0.9256      2709
+         dos     0.9769    0.9345    0.9552      2763
+     malware     0.9569    0.9231    0.9397      1131
+        mitm     0.9545    0.9032    0.9282      1209
+       recon     0.9504    0.7775    0.8553      5048
+         web     0.9915    0.8305    0.9039       419
+
+    accuracy                         0.9350     34079
+   macro avg     0.9599    0.8665    0.9080     34079
+weighted avg     0.9368    0.9350    0.9333     34079
+
+Confusion Matrix:
+[[20289     1    30    26    17     6   149     2]
+ [   77   194     0     0     4     1     4     0]
+ [  250     0  2389    28     7    24    10     1]
+ [  132     1    20  2582     2     6    20     0]
+ [   65     3     0     0  1044     7    12     0]
+ [   90     1     6     0    10  1092    10     0]
+ [ 1090     3     8     7     7     8  3925     0]
+ [   71     0     0     0     0     0     0   348]]
+
+KNN
+              precision    recall  f1-score   support
+
+      benign     0.8868    0.9944    0.9375     20520
+  bruteforce     0.5613    0.3107    0.4000       280
+        ddos     0.9614    0.8357    0.8942      2709
+         dos     0.9706    0.8958    0.9317      2763
+     malware     0.9048    0.7896    0.8432      1131
+        mitm     0.8457    0.7072    0.7703      1209
+       recon     0.9646    0.7120    0.8192      5048
+         web     0.9117    0.6158    0.7350       419
+
+    accuracy                         0.9047     34079
+   macro avg     0.8758    0.7326    0.7914     34079
+weighted avg     0.9078    0.9047    0.9001     34079
+
+Confusion Matrix:
+[[20406     5    12     2    17    38    25    15]
+ [  117    87     1     0    18    39    17     1]
+ [  340     3  2264    64     5    18    14     1]
+ [  168     4    58  2475     7    22    26     3]
+ [  152    16     6     2   893    23    39     0]
+ [  297    23    10     2    15   855     7     0]
+ [ 1380    16     4     5    28    16  3594     5]
+ [  152     1     0     0     4     0     4   258]]
+
+Multi_Top15_collapsed
+              precision    recall  f1-score   support
+
+      benign     0.9184    0.9986    0.9568     20520
+      attack     0.9976    0.8657    0.9270     13559
+
+    accuracy                         0.9457     34079
+   macro avg     0.9580    0.9322    0.9419     34079
+weighted avg     0.9499    0.9457    0.9450     34079
+
+Confusion Matrix:
+[[20492    28]
+ [ 1821 11738]]
+
+Multi_Top25_collapsed
+              precision    recall  f1-score   support
+
+      benign     0.9187    0.9984    0.9569     20520
+      attack     0.9972    0.8662    0.9271     13559
+
+    accuracy                         0.9458     34079
+   macro avg     0.9579    0.9323    0.9420     34079
+weighted avg     0.9499    0.9458    0.9450     34079
+
+Confusion Matrix:
+[[20487    33]
+ [ 1814 11745]]

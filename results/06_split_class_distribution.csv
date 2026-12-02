@@ -1,0 +1,9 @@
+,Training,Validation,Testing
+benign,95760,20520,20520
+bruteforce,1308,280,280
+ddos,12639,2708,2709
+dos,12894,2763,2763
+malware,5279,1131,1131
+mitm,5643,1210,1209
+recon,23553,5047,5048
+web,1957,420,419
